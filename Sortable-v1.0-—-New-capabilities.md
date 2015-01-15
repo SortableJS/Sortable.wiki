@@ -1,55 +1,241 @@
-Sortable.js is a minimalistic library for modern browsers and touch devices that doesn't require jQuery.   As you may have guessed from its name, the library was developed for sorting elements by means of drag’n’drop. Standard solution in this case is jQuery UI/Sortable, and that’s 64kB + 10kB, neither more and no less. The result is 75kB of gzipped in a project, where jQuery is not used at all. Quite recently, there was another article at Habrahabr related to implementation of a similar functionality, but again with jQuery (touch devices are not supported by the suggested solution either).  Apart from problems with weight, all libraries that I’ve found were unable to work with a dynamically varying list. At the moment of plug-in initialization, they were defining positions of all elements; to refresh them, we had to reinitialize the plug-in, or to call $(‘...’).sortable(‘refresh’) method, which is quite inconvenient.   Since my task didn’t require supporting old browsers, I’ve tried to create the functionality I needed in pure JS with the use of HTML5 Drag’n’Drop.  After reading the related articles, it turned out that today it is very simple to create such functionality, it can even be made with 25 lines only (without commentaries and spacing):  http://jsfiddle.net/RubaXa/zLq5J/
+Hello, %username%! As we approach the New Year, I want to share my joy with you – the release of Sortable v1.0. The very same day the year before, I’ve presented my small tool for list sorting using drag’n’drop. During all this time, I have been thoroughly collecting feedback, adding new capabilities and fixing bugs. Under the cut, I will tekk you about new capabilities, integration with [AngularJS](https://angularjs.org/), [Meteor](https://www.meteor.com/), and other details.  
 
-// Making all siblings movable
-// Function responsible for sorting
-// Sorting
-// End of sorting
-// Notification about the end of sorting
-// Sorting starts
-// Remembering an element that will be moved
-// Limiting the movement type
-// Subscribing to the events at dnd
-// If this action is performed withour setTimeout, then
-// the moved object will be of this class.
-// Using
+<br/>
 
-As it may be noticed from the code, the whole sorting process consists of simple movement of the dragged element by means of rootEl.insertBefore(dragEl, target.nextSibling || target), where target is an element that was targeted. If you have already tested the example, you must have noticed that it is impossible to move an element to the first position. One more peculiarity of this method is that onUpdate is called each time, even if the element was not moved.  In order to fix the first problem, all we have to do is to add testing during sorting. It is necessary to insert an element after target.nextSibling only in case it is not the first element of the list:  http://jsfiddle.net/RubaXa/zLq5J/3/
+### Introduction
 
-// Sorting
+[ Sortable](http://rubaxa.github.io/Sortable/) is a minimalistic instrument for sorting organization within a list or between lists. Its library doesn’t depend on jQuery or other solutions; it uses Native Drag’n’Drop API, works on both desktop and touch devices. It has a simple API, can be easily integrated with a project and represents an excellent replacement of [jQueryUI/Sortable](jqueryui.com/sortable/) ;]  
 
-Besides that, simply saving a link to the next element (nextEl = dragEl.nextSibling) in the moment dragstart allows us to get rid of the second problem (http://jsfiddle.net/RubaXa/zLq5J/4/, lines 29 and 38).  On the face of it, everything looks fine, we have a compact and intelligible code that is supported by the majority of browsers, and if we add the support of attachEvent and remove dragEl.classList.add/remove, then the code will work even in IE5.5 :]  But if we change the example a little bit by simply increasing height of list elements, we will have a third problem. Sorting works fine from the top downward, but it works poorly from the bottom upwards. That’s why we need to rewrite the logic of element inserting «before» or «after» so that it would consider, in which half the mouse cursor is located (upper or lower). For this purpose, we acquire element coordinates against the screen at onDragOver and check, in which half the cursor is located:  http://jsfiddle.net/RubaXa/zLq5J/6/
+So what is new in this release:
+  * Advanced groups (flexible adjustment of movement and some other things)
+  * Animation during movement
+  * Smart scrolling of browser window and list
+  * Disabling of sorting (allows to imitate “draggable” and “droppable”)
+  * Methods for sorting acquisition and modification
+  * Filtering capability
+  * Supporting AngularJS and Meteor
+
+<br/> 
+
+### Advanced groups
+
+ From the very beginning, the library had ability of movement between groups. All we had to do was to assign the same name to such groups, and that’s it:
+
+http://jsbin.com/yexine/1/edit
+```js
+// foo и bar — // “foo” and “bar” are links to HTMLElement
+Sortable.create(foo, { group: 'shared', });
+Sortable.create(bar, { group: 'shared' });
+```
+![Operation example (gif)](http://habrastorage.org/files/750/728/918/7507289189614fb5aed6b55df94a9490.gif)
 
 
-Touch support
+ Over time, it became obvious that this is not enough. For example, it was impossible to make it so that one list would only send, and another list would only receive elements. Besides that, the key downside was the absence of capability to organize interaction of several groups. We needed to develop a solution, which would allow for implementation of the tasks arisen, and retain some space for future enhancement without losing the current interface.  
 
-Unfortunately, drag’n’drop doesn’t work on touch devices. That’s why we needed to create some sort of emulation based on touch-events. I have been scratching my had over this for a long time, read documentation, but never found an answer. Finally, after digging a little bit more, I remembered one more excellent method document.elementFromPoint, which allows to obtain a link to an element by coordinates.   As the result, I clone the element that will play the role of a “ghost” under the finger at touchstart, and move it by means of translate3d at touchmove:
+Now, we can set `group` option as an object with the following properties: 
+ * `name` — group name;
+ * `pull` — an ability to “pull out” elements during their movement between lists; also this property may have `clone` value;
+ * `put` — an ability to accept an element from another group, or an array of permitted groups.
 
-Besides that, I initiate setInterval, where I check the current element under the finger every 100ms:
+ It is easier to explain how it works using the following example: 
+ * You have three lists: «A», «B» and «C»;
+ * We need to move elements from «A» and «B» to «C», movement between «A» and «B» is impossible;
+ * When dragging from «A», a `clone` must appear in the element’s place.
 
-// Hiding a “ghost” under the finger
-// Obtaining an element under the finger
-// Checking the obtained element, and if it belongs to rootEl, 
-// we call onDragOver method:
-// Showing the “ghost” again
+ In order to show all abilities at once, I will solve this task in two different ways.
 
-That’s it, as you can see, there’s nothing supernatural. Now, we need to draw up a code, write some documentation, and the micro library is ready.   
-Sortable
+##### Common group
+http://jsbin.com/yexine/2/edit
+```js
+Sortable.create(listA, {
+  group: {
+    name: 'shared',
+    pull: 'clone',
+    put: false
+  }
+});
 
-The library turned out to weight 2kB gzipped and has the following capabilities:  
-	•	Sorting of vertical and horizontal lists;
-	•	Ability to set the elements to be sorted (css-selector);
-	•	Combining into groups;
-	•	Ability to set handle (an element that can be dragged);
-	•	A class that is added to the moved element;
-	•	onAdd, onUpdate, onRemove events;
-	•	Working with dynamically varied lists.
- Code example:
+Sortable.create(listB, {
+  group: {
+    name: 'shared',
+    put: false
+  }
+});
 
-// Simple list, e.g. ul > li
-// Grouping
-// handle + event
-// css-selector, which can be used to drag
-// css-selector of elements, which can be sorted
-// a link to an element that was moved
+Sortable.create(listC, {
+  group: 'shared'
+});
+```
 
-Today, only basic functionality is available. I would be glad to receive any feedback or pull request, thanks for your attention.
+##### Several groups
+http://jsbin.com/yexine/8/edit
+
+```js
+Sortable.create(listA, {
+  group: {
+    name: 'A',
+    pull: 'clone'
+  }
+});
+
+Sortable.create(listB, {
+  group: 'B'
+});
+
+Sortable.create(listC, {
+  group: {
+    put: ['A', 'B']
+  }
+});
+```
+
+<br/>
+
+### Animation
+
+ There’s not much to tell. The animation was implemented very simply, by means of CSS3 transition. It can be enabled by setting `animation` option in `ms`. Unfortunately, it has its own downsides that are not resolved yet, but I hope that we will find a way, how to correct them “at a low price”. 
+
+http://jsbin.com/yexine/4/edit
+
+![Operation example (gif)](http://habrastorage.org/files/391/50c/952/39150c95235c4eafb704bab45278bcb8.gif)
+
+<br/>
+
+### Smart scrolling of window and list
+
+ Just recently, a new task arose: to implement scrolling of window after reaching one of its borders. In theory, it would have worked by default, since we use Native Drag’n’Drop API, but in practice, the browser scrolled the window quite unwillingly. The problem, when the list is in `overflow`, also remained unsolved. So after thinking for a while, we have managed to implement smart scrolling, which scrolled a list first (if it was in `overflow`) and/or the window (if we have reached the browser’s window border). Three additional options were introduced for finer adjustment:
+ * `scroll` — enable auto-scrolling;
+ * `scrollSensitivity` — how close we must be to the border for scrolling activation;
+ * `scrollSpeed` — scrolling speed in `px`;
+
+ Examples:
+ * Long list: http://jsbin.com/boqugumiqi/1/edit?html,js,output
+ * overflow: http://jsbin.com/kohamakiwi/1/edit?html,js,output
+  
+<br/>
+<br/>
+
+### Disabling sorting
+
+ Yes, that’s it. It may seem strange, but with this parameter, it is possible to disable the function, which was the main purpose of this tool ;] For example, this may be used to imitate “draggable” and “droppable”: http://jsbin.com/xizeh/3/edit?html,js,output  
+
+<br/>
+
+### Methods for sorting acquisition and modification
+
+ As this library was created as the result of exploring Drag’n’Drop API capabilities, we were unable to implement even commonplace methods for acquiring an order or changing it. When I looked at jQueryUI API, I noticed that we can only acquire the order of elements, but it can’t be changed, because it’s not an order ;] In order to solve all these problems, `store` property was added. It accepts an object of two paarameters `get` and `set` in order to acquire and save the sorting. Also, we’ve added two methods “toArray” and “sort”.  
+
+For example, order saving by means of `localStorage` looks like this:
+
+```js
+Sortable.create(users, {
+  store: {
+    // Sorting acquisition (called during initialization)
+    get: function (sortable) {
+      var order = localStorage.getItem(sortable.options.group);
+      return order ? order.split('|') : [];
+    },
+
+    // Saving the acquired sorting (called each time upon sorting modification)
+    set: function (sortable) {
+      var order = sortable.toArray();
+      localStorage.setItem(sortable.options.group, order.join('|'));
+    }
+  }
+});
+```
+http://jsbin.com/yexine/7/edit (change the order and refresh the page)   
+
+<br/>
+
+### Filtering capability
+
+ Let’s assume that you need to make a sortable list with possibility of editing and deleting elements. Before now, you would have to hang the needed handlers by your own. Now, you can solve this kind of task by the means of the library itself, without any additional tools: http://jsbin.com/yexine/6/edit?html,js,output  
+
+<br/>
+
+### AngularJS support
+
+ Angular continues to conquer the market, so in order to make it easier for people to use Sortable, it was decided to create a directive for fast integration with a project. When I was looking through the analogues, I noticed a strange thing that everybody make the following:
+
+```html
+<ul ui-sortable="sortableOptions" ng-model="items">
+    <li ng-repeat="item in items">{{ item }}</li>
+</ul>
+```
+
+Why? In fact, it’s just a copy-paste thing, and to be completely honest, it is only a gimp stick. In my opinion, the following record (without `ng-model`) would make sense and be correct:
+
+```html
+<ul ng-sortable="sortableOptions">
+    <li ng-repeat="item in items">{{ item }}</li>
+</ul>
+```
+
+The data that we’re interested in are already contained in `ng-repeat`. To obtain them, we will need to use `$parse` function and a little trick. The trick is about the fact that the data from `ng-repeat` can be obtained only by finding a special comment left by Angular itself:
+
+```html
+<ul ng-sortable="{ animation: 150 }">
+       <!-- ngRepeat: item in items -->
+       <!-- end ngRepeat: item in items -->
+</ul>
+```
+
+Now, we can create a method for working with data related to  `ng-repeat`:
+
+```js
+/**
+ * Obtaining an object for working with data in `ng-repeat`
+ * @param {HTMLElement}  el
+ * @returns {object}
+ */
+function getNgRepeat(el) {
+  // Obtaining the current `scope` related to the element
+  var scope = angular.element(el).scope();
+  
+  // Find the needed comment
+  var ngRepeat = [].filter.call(el.childNodes, function (node) {
+     return (
+           (node.nodeType === 8) &&
+           (node.nodeValue.indexOf('ngRepeat:') !== -1)
+        );
+  })[0];
+
+  // Parsing the name of variables of element and array
+  ngRepeat = ngRepeat.nodeValue.match(/ngRepeat:\s*([^\s]+)\s+in\s+([^\s|]+)/);
+
+  // Converting the names of variables to `expression` in order to obtain their balues from `scope`
+  var itemExpr = $parse(ngRepeat[1]);
+  var itemsExpr = $parse(ngRepeat[2]);
+
+  return {
+     // Obtaining list element model
+     item: function (el) {
+        return itemExpr(angular.element(el).scope());
+     },
+     // Obtaining an array related to `ng-repeat`
+     items: function () {
+        return itemsExpr(scope);
+     }
+  };
+}
+```
+[Operation example](http://jsbin.com/fumote/1/edit )
+Full code of directive: https://github.com/RubaXa/Sortable/blob/master/ng-sortable.js   
+
+<br/>
+
+### Integration with Meteor
+
+ This is a completely new ability, which has appeared thanks to [Dan Dascalescu](https://github.com/dandv), so if you use Meteor, then the library is already added to the [athmosphere](https://atmospherejs.com/rubaxa/sortable), and Dan has already added a detailed [user manual](https://github.com/RubaXa/Sortable/tree/master/meteor) and an [example](https://github.com/RubaXa/Sortable/tree/master/meteor/example). Just in case you need it, place the task with “meteor” mark on it, it will be pleased to help ;]  
+
+To this end, I want to thank everyone, who has taken part in testing and development of the library; although it has put on some “weight”, it is still a simple and flexible tool. Thanks for your attention.   
+
+<br/>
+
+### Plans for the future
+  * Covering with texts (it is still unplumbed how to cover Drag’n’Drop, but I have some ideas)
+  * Improved animation
+  * Extension system (for example, nested lists or combining two elements in one)
+  * Limiting by axes (unfortunately, may be we will have to put Drag’n’Drop API aside)
+  * Your suggestion ;]
