@@ -21,13 +21,26 @@ So what is new in this release:
 
  From the very beginning, the library had ability of movement between groups. All we had to do was to assign the same name to such groups, and that’s it:
 
-http://jsbin.com/yexine/1/edit
-```js
+<table>
+<tr>
+  <th>Code</th>
+  <th>Operation example (gif)</th>
+</tr>
+<tr>
+  <td align="center"><a href="http://jsbin.com/yexine/1/edit">http://jsbin.com/yexine/1/edit</a></td>
+  <td></td>
+</tr>
+<tr>
+<td valign="top">
+<pre lang="js">
 // foo и bar — // “foo” and “bar” are links to HTMLElement
 Sortable.create(foo, { group: 'shared', });
 Sortable.create(bar, { group: 'shared' });
-```
-![Operation example (gif)](http://habrastorage.org/files/750/728/918/7507289189614fb5aed6b55df94a9490.gif)
+</pre>
+</td>
+<td><img src="http://habrastorage.org/files/750/728/918/7507289189614fb5aed6b55df94a9490.gif"/></td>
+</tr>
+</table>
 
 
  Over time, it became obvious that this is not enough. For example, it was impossible to make it so that one list would only send, and another list would only receive elements. Besides that, the key downside was the absence of capability to organize interaction of several groups. We needed to develop a solution, which would allow for implementation of the tasks arisen, and retain some space for future enhancement without losing the current interface.  
@@ -44,9 +57,17 @@ Now, we can set `group` option as an object with the following properties: 
 
  In order to show all abilities at once, I will solve this task in two different ways.
 
-##### Common group
-http://jsbin.com/yexine/2/edit
-```js
+<table>
+<tr>
+  <th>Common group</th>
+  <th>Several groups</th>
+</tr>
+<tr>
+   <td align="center"><a href="http://jsbin.com/yexine/2/edit">http://jsbin.com/yexine/2/edit</a></td>
+   <td align="center"><a href="http://jsbin.com/yexine/8/edit">http://jsbin.com/yexine/8/edit</a></td>
+</tr>
+<tr>
+<td valign="top"><pre lang="js">
 Sortable.create(listA, {
   group: {
     name: 'shared',
@@ -65,12 +86,10 @@ Sortable.create(listB, {
 Sortable.create(listC, {
   group: 'shared'
 });
-```
-
-##### Several groups
-http://jsbin.com/yexine/8/edit
-
-```js
+</pre>
+<img src="about:black" width="430" height="1"/>
+</td>
+<td valign="top"><pre lang="js">
 Sortable.create(listA, {
   group: {
     name: 'A',
@@ -87,7 +106,11 @@ Sortable.create(listC, {
     put: ['A', 'B']
   }
 });
-```
+</pre>
+<img src="about:blank" width="430" height="1"/>
+</td>
+</tr>
+</table>
 
 <br/>
 
