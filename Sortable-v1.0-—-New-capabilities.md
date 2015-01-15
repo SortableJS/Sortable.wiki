@@ -235,8 +235,8 @@ To this end, I want to thank everyone, who has taken part in testing and develop
 
 ### Plans for the future
 
-  * Covering with texts (it is still unplumbed how to cover Drag’n’Drop, but I have some ideas)
-  * Improved animation
-  * Extension system (for example, nested lists or combining two elements in one)
-  * Limiting by axes (unfortunately, may be we will have to put Drag’n’Drop API aside)
-  * Your suggestion ;]
+ * Covering with texts (it is still unplumbed how to cover Drag’n’Drop, but I have some ideas)
+ * Improved animation
+ * Extension system (for example, nested lists or combining two elements in one)
+ * Limiting by axes (unfortunately, may be we will have to put Drag’n’Drop API aside)
+ * Your suggestion ;]
