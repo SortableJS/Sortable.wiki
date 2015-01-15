@@ -1,1 +1,1 @@
----
+Hello, Habrahabr! As we approach the New Year, I want to share my joy with you – the release of Sortable v1.0. The very same day the year before, I’ve presented my small tool for list sorting using drag’n’drop. During all this time, I have been thoroughly collecting feedback, adding new capabilities and fixing bugs. Under the cut, I will tekk you about new capabilities, integration with AngularJS, Meteor, and other details.
