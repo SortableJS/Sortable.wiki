@@ -1,12 +1,12 @@
-Hello, %username%! As we approach the New Year, I want to share my joy with you – the release of Sortable v1.0. The very same day the year before, I’ve presented my small tool for list sorting using drag’n’drop. During all this time, I have been thoroughly collecting feedback, adding new capabilities and fixing bugs. Under the cut, I will tekk you about new capabilities, integration with [AngularJS](https://angularjs.org/), [Meteor](https://www.meteor.com/), and other details.  
+Hello, %username%! As we approach the New Year, I want to share my joy with you – the release of Sortable v1.0. This very same day, one year ago, I presented my small tool for list sorting using drag’n’drop. During all this time, I have been thoroughly collecting feedback, adding new capabilities and fixing bugs. Under the cut, I will tell you about new capabilities, integration with [AngularJS](https://angularjs.org/), [Meteor](https://www.meteor.com/), and other details.  
 
 <br/>
 
 ### Introduction
 
-[ Sortable](http://rubaxa.github.io/Sortable/) is a minimalistic instrument for sorting organization within a list or between lists. Its library doesn’t depend on jQuery or other solutions; it uses Native Drag’n’Drop API, works on both desktop and touch devices. It has a simple API, can be easily integrated with a project and represents an excellent replacement of [jQueryUI/Sortable](jqueryui.com/sortable/) ;]  
+[ Sortable](http://rubaxa.github.io/Sortable/) is a minimalistic instrument for sorting elements within a list or between lists. Its library doesn’t depend on jQuery or other libraries; it uses native HTML5 Drag’n’Drop API, and works on both desktop and touch devices. It has a simple API, can be easily integrated with any project and represents an excellent replacement of [jQueryUI/Sortable](jqueryui.com/sortable/) ;]  
 
-So what is new in this release:
+New features in this release:
   * Advanced groups (flexible adjustment of movement and some other things)
   * Animation during movement
   * Smart scrolling of browser window and list
@@ -19,7 +19,7 @@ So what is new in this release:
 
 ### Advanced groups
 
- From the very beginning, the library had ability of movement between groups. All we had to do was to assign the same name to such groups, and that’s it:
+ From the very beginning, the library has had ability of movement between groups. All we had to do was to assign the same name to such groups:
 
 <table>
 <tr>
@@ -43,7 +43,7 @@ Sortable.create(bar, { group: 'shared' });
 </table>
 
 
- Over time, it became obvious that this is not enough. For example, it was impossible to make it so that one list would only send, and another list would only receive elements. Besides that, the key downside was the absence of capability to organize interaction of several groups. We needed to develop a solution, which would allow for implementation of the tasks arisen, and retain some space for future enhancement without losing the current interface.  
+ Over time, it became obvious that this was not enough. For example, it was impossible to make one element donor list, while another list would only receive elements. Besides that, the main drawback was the absence of capability to organise interaction among several groups. We needed to develop a solution, which would allow for implementation of the tasks arisen, and retain some space for future enhancement without losing the current interface.  
 
 Now, we can set `group` option as an object with the following properties: 
  * `name` — group name;
@@ -116,7 +116,7 @@ Sortable.create(listC, {
 
 ### Animation
 
- There’s not much to tell. The animation was implemented very simply, by means of CSS3 transition. It can be enabled by setting `animation` option in `ms`. Unfortunately, it has its own downsides that are not resolved yet, but I hope that we will find a way, how to correct them “at a low price”. 
+ There’s not much to tell. The animation was implemented very simply, by means of CSS3 transition. It can be enabled by setting `animation` option in `ms`. Unfortunately, it has its own downsides that are not resolved yet, but I hope that we will find a way to correct them “at a low price”. 
 
 http://jsbin.com/yexine/4/edit
 
@@ -140,13 +140,13 @@ http://jsbin.com/yexine/4/edit
 
 ### Disabling sorting
 
- Yes, that’s it. It may seem strange, but with this parameter, it is possible to disable the function, which was the main purpose of this tool ;] For example, this may be used to imitate “draggable” and “droppable”: http://jsbin.com/xizeh/3/edit?html,js,output  
+ Yes, that’s it. It may seem strange, but with this parameter, it is possible to disable the function, which was the main purpose of this tool ;]. For example, this may be used to imitate “draggable” and “droppable”: http://jsbin.com/xizeh/3/edit?html,js,output  
 
 <br/>
 
 ### Methods for sorting acquisition and modification
 
- As this library was created as the result of exploring Drag’n’Drop API capabilities, we were unable to implement even commonplace methods for acquiring an order or changing it. When I looked at jQueryUI API, I noticed that we can only acquire the order of elements, but it can’t be changed, because it’s not an order ;] In order to solve all these problems, `store` property was added. It accepts an object of two paarameters `get` and `set` in order to acquire and save the sorting. Also, we’ve added two methods “toArray” and “sort”.  
+ As this library was created as the result of exploring Drag’n’Drop API capabilities, we were unable to implement even commonplace methods for acquiring an order or changing it. When I looked at jQueryUI API, I noticed that we can only acquire the order of elements, but it can’t be changed, because it’s not an order ;]. In order to solve all these problems, `store` property was added. It accepts an object of two parameters `get` and `set` in order to acquire and save the sorting. Also, we’ve added two methods “toArray” and “sort”.  
 
 For example, order saving by means of `localStorage` looks like this:
 
@@ -227,7 +227,7 @@ function getNgRepeat(el) {
   // Parsing the name of variables of element and array
   ngRepeat = ngRepeat.nodeValue.match(/ngRepeat:\s*([^\s]+)\s+in\s+([^\s|]+)/);
 
-  // Converting the names of variables to `expression` in order to obtain their balues from `scope`
+  // Converting the names of variables to `expression` in order to obtain their values from `scope`
   var itemExpr = $parse(ngRepeat[1]);
   var itemsExpr = $parse(ngRepeat[2]);
 
