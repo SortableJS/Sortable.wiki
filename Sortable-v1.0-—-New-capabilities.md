@@ -146,7 +146,7 @@ http://jsbin.com/yexine/4/edit
 
 ### Methods for sorting acquisition and modification
 
- As this library was created as the result of exploring Drag’n’Drop API capabilities, we were unable to implement even commonplace methods for acquiring an order or changing it. When I looked at jQueryUI API, I noticed that we can only acquire the order of elements, but it can’t be changed, because it’s not an order ;]. In order to solve all these problems, `store` property was added. It accepts an object of two parameters `get` and `set` in order to acquire and save the sorting. Also, we’ve added two methods “toArray” and “sort”.  
+ As this library was created as the result of exploring Drag’n’Drop API capabilities, we were unable to implement even commonplace methods for acquiring an order or changing it. When I looked at jQueryUI API, I noticed that we can only acquire the order of elements, but it can’t be changed, because it’s not an order ;]. In order to solve all these problems, `store` property was added. It accepts an object of two parameters `get` and `set` in order to acquire and save the sorting. Also, we’ve added two methods `toArray` and `sort`. 
 
 For example, order saving by means of `localStorage` looks like this:
 
