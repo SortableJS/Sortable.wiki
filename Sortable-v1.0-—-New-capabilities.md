@@ -33,8 +33,8 @@ New features in this release:
 <tr>
 <td valign="top">
 <pre lang="js">
-// foo и bar — // “foo” and “bar” are links to HTMLElement
-Sortable.create(foo, { group: 'shared', });
+// “foo” and “bar” are links to HTMLElement
+Sortable.create(foo, { group: 'shared' });
 Sortable.create(bar, { group: 'shared' });
 </pre>
 </td>
