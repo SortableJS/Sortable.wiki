@@ -167,7 +167,8 @@ Sortable.create(users, {
   }
 });
 ```
-http://jsbin.com/yexine/7/edit (change the order and refresh the page)   
+http://jsbin.com/yexine/7/edit
+(change the order and refresh the page)   
 
 <br/>
 
