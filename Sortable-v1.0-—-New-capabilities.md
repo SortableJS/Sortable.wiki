@@ -7,13 +7,13 @@ Hello, %username%! As we approach the New Year, I want to share my joy with you 
 [ Sortable](http://rubaxa.github.io/Sortable/) is a minimalistic instrument for sorting elements within a list or between lists. Its library doesn’t depend on jQuery or other libraries; it uses native HTML5 Drag’n’Drop API, and works on both desktop and touch devices. It has a simple API, can be easily integrated with any project and represents an excellent replacement of [jQueryUI/Sortable](jqueryui.com/sortable/) ;]  
 
 New features in this release:
-  * Advanced groups (flexible adjustment of movement and some other things)
-  * Animation during movement
-  * Smart scrolling of browser window and list
-  * Disabling of sorting (allows to imitate “draggable” and “droppable”)
-  * Methods for sorting acquisition and modification
-  * Filtering capability
-  * Supporting AngularJS and Meteor
+ * Advanced groups (flexible adjustment of movement and some other things)
+ * Animation during movement
+ * Smart scrolling of browser window and list
+ * Disabling of sorting (allows to imitate "draggable" and "droppable")
+ * Methods for sorting acquisition and modification
+ * Filtering capability
+ * Supporting AngularJS and Meteor
 
 <br/> 
 
