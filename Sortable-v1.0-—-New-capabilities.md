@@ -245,7 +245,7 @@ function getNgRepeat(el) {
 }
 ```
 
-[Operation example](http://jsbin.com/fumote/1/edit )
+[Operation example](http://jsbin.com/fumote/1/edit?html,css,output)
 
 Full code of directive: https://github.com/RubaXa/Sortable/blob/master/ng-sortable.js   
 
