@@ -39,7 +39,7 @@ The swap zone will also be inverted if
 </ol>
 
 ### Forcing inverted swap zone
-If we want to *always* have the effect of dragging “in between” items rather than dragging an item into another item’s position, we can force the inverted swap zone to be used always. This is done by setting the option `invertedSwapZone` to `true`. To modify it’s threshold, either the `swapThreshold` or `invertedSwapThreshold` can be set.
+If we want to *always* have the effect of dragging “in between” items rather than dragging an item into another item’s position, we can force the inverted swap zone to be used always. This is done by setting the option `invertSwap` to `true`. To modify it’s threshold, either the `swapThreshold` or `invertedSwapThreshold` can be set.
 
 ### Direction
 The direction option is the final option, but the most important. It defines the direction we want to sort in. Think of it as setting the “axis” of the Sortable to either `x` or `y`. If we are using the `y` axis, we set the option to `"vertical"`. If it’s the `x` axis, we set the option to `"horizontal"`. The direction is needed for Sortable to determine whether the swap zones take up the width of the target, or the height. Sortable will try to automatically detect which direction is used by default, but it is best that you give this value yourself. In the case that a "grid" formatting is used, it is best to use the actual direction that the elements are going (either breaking right or breaking downwards). An example showing the different swap zone directions is shown below, with the `swapThreshold` set to `0.5`.
