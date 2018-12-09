@@ -32,11 +32,7 @@ To do this, we must change the swap zones. In the situation which the mouse woul
 <br />
 <img src="https://i.imgur.com/0FRCHVK.png" width="350" height="350">
 <br />
-The swap zone will also be inverted if
-<ol type="a">
-  <li>The dragging element has been dragged out of the Sortable and is now dragged back in</li>
-  <li>The target is on a different row (if direction is horizontal) or column (if direction is vertical) than where the dragEl is</li>
-</ol>
+The swap zone will also be inverted if alignment is lost with the row or column that dragging element is in... making for more "realistic" sorting.
 
 ### Forcing inverted swap zone
 If we want to *always* have the effect of dragging “in between” items rather than dragging an item into another item’s position, we can force the inverted swap zone to be used always. This is done by setting the option `invertSwap` to `true`. To modify it’s threshold, either the `swapThreshold` or `invertedSwapThreshold` can be set.
