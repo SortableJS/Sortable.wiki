@@ -1,5 +1,3 @@
-## NOTE: This feature is currently only available in the [dragover-revamp branch](https://github.com/RubaXa/Sortable/tree/dragover-revamp)
-
 The `swapThreshold`, `direction`, `invertSwap`, and `invertedSwapThreshold` options are all part of the new dragover update. These options are all used to specify when an item in a Sortable should swap with the dragging element (ghost element), and whether it should swap to the top, bottom, left, or right side.
 
 
