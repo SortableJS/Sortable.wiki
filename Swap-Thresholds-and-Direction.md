@@ -38,7 +38,7 @@ If we want to *always* have the effect of dragging “in between” items rather
 ### Direction
 The direction option is the final option, but the most important. It defines the direction we want to sort in. Think of it as setting the “axis” of the Sortable to either `x` or `y`. If we are using the `y` axis, we set the option to `"vertical"`. If it’s the `x` axis, we set the option to `"horizontal"`. The direction is needed for Sortable to determine whether the swap zones take up the width of the target, or the height. Sortable will try to automatically detect which direction is used by default, but it is best that you give this value yourself. In the case that a "grid" formatting is used, it is best to use the actual direction that the elements are going (either breaking right or breaking downwards). An example showing the different swap zone directions is shown below, with the `swapThreshold` set to `0.5`.
 <br />
-<img src="https://i.imgur.com/b62XuCU.png" height="350">
+<img src="https://i.imgur.com/b62XuCU.png" width="1000">
 <br />
 
 The direction option may also be set to a function, which will be fired whenever a target is dragged over. This function is given the arguments `evt, target, dragEl`, and it's job is to return either `'horizontal'` or `'vertical'`.
