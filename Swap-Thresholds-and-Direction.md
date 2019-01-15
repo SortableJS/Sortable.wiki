@@ -1,3 +1,5 @@
+#### There is now a live demo of this feature here: http://sortablejs.github.io/Sortable/#thresholds
+
 The `swapThreshold`, `direction`, `invertSwap`, and `invertedSwapThreshold` options are all part of the new dragover update. These options are all used to specify when an item in a Sortable should swap with the dragging element (ghost element), and whether it should swap to the top, bottom, left, or right side.
 
 
@@ -30,7 +32,6 @@ To do this, we must change the swap zones. In the situation which the mouse woul
 <br />
 <img src="https://i.imgur.com/0FRCHVK.png" width="350" height="350">
 <br />
-The swap zone will also be inverted if alignment is lost with the row or column that dragging element is in... making for more "realistic" sorting.
 
 ### Forcing inverted swap zone
 If we want to *always* have the effect of dragging “in between” items rather than dragging an item into another item’s position, we can force the inverted swap zone to be used always. This is done by setting the option `invertSwap` to `true`. To modify it’s threshold, either the `swapThreshold` or `invertedSwapThreshold` can be set.
