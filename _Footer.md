@@ -1,1 +1,0 @@
-Will the support list be dragged and dragged, and multiple rows selected to be dragged to another list?
