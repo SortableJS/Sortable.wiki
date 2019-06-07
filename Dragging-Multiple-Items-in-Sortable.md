@@ -6,7 +6,7 @@ To mount it from a modular build, simply follow this code:
 ```js
 import { Sortable, MultiDrag } from 'sortablejs';
 
-Sortable.mount(MultiDrag);
+Sortable.mount(new MultiDrag());
 
 ```
 
